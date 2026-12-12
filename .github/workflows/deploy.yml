@@ -44,7 +44,7 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            docker pull ${{ secrets.DOCKER_USERNAME }}/{{ env.IMAGE_NAME }}:latest
+            docker pull ${{ secrets.DOCKER_USERNAME }}/${{ env.IMAGE_NAME }}:latest
             docker stop learning || true
             docker rm learning || true
             docker run -d --name learning --restart unless-stopped -p 8081:8081 ${{ secrets.DOCKER_USERNAME }}/{{ env.IMAGE_NAME }}:latest
