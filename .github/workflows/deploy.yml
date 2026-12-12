@@ -9,7 +9,7 @@ env:
 
 jobs:
   build-deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu:latest
 
     steps:
       - name: Checkout-Source
@@ -43,7 +43,7 @@ jobs:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
-          script:
+          script: |
             docker pull ${{ secrets.DOCKER_USERNAME }}/{{ env.IMAGE_NAME }}:latest
             docker stop learning || true
             docker rm learning || true
