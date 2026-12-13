@@ -13,4 +13,9 @@ public class WelcomeController {
     public ResponseEntity<String> welcome(){
         return ResponseEntity.ok("Welcome to the project");
     }
+
+    @GetMapping("/deepak")
+    public String result(){
+        return "Deepak is good boy";
+    }
 }
