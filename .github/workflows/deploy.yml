@@ -9,7 +9,7 @@ env:
 
 jobs:
   build-deploy:
-    runs-on: Linux:latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout-Source
